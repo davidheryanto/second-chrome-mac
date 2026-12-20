@@ -4,7 +4,7 @@ Run a second Chrome as its own app, with its own icon in the Dock and in
 Cmd+Tab. Useful for keeping two accounts apart: work and personal, two work
 tenants, or a browser set aside for an AI agent.
 
-<img src="previews/hero.png" width="240" alt="Chrome and Chrome Beta with a custom blue icon, side by side in the Dock">
+<img src="previews/hero.png" width="170" alt="Chrome and Chrome Beta with a custom blue icon, side by side in the Dock">
 
 ## 1. Install a second Chrome
 
