@@ -55,8 +55,10 @@ Dock screenshots from the design rounds:
 
 `build_vivid.py` takes Apple's tile and edge lighting from the Claude app's
 icon, fills the tile with the given colour (or a gradient, `3d8bfd-8b5cf6`),
-and places Chrome's light-mode logo on top. Rebuilding with the committed
-inputs gives a byte-identical `icons/blue.png`. `isicon.m` uses the
+and places Chrome's light-mode logo on top. The two input renders are not in
+the repo, since they are Google's and Anthropic's app icons: `isicon` makes
+them from the apps on your Mac. With Chrome and Claude at the versions used
+here, the build gave a byte-identical `icons/blue.png`. `isicon.m` uses the
 private IconServices framework and can also render Google's dark variant
 (appearance `1`) or Apple's tinted style (variant `2` plus a tint colour).
 

@@ -100,3 +100,9 @@ colour: `blue.png` (the default), `deep-blue.png`, `indigo.png`,
 `pale-blue.png` and so on. Open
 `icon-options.html` to compare them in a mock Dock. How they were designed and
 how to build more is in [DESIGN-NOTES.md](DESIGN-NOTES.md).
+
+## License
+
+The scripts and docs are under the [MIT License](LICENSE). The icons contain
+the Google Chrome logo, a trademark of Google LLC, which the license does not
+cover. This project is not affiliated with or endorsed by Google.
