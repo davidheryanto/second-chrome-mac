@@ -1,12 +1,12 @@
 #!/bin/bash
 # Gives a Mac app a custom icon and keeps it there across updates.
 # Usage: ./install.sh [app] [icon.png] [--rebuild-helper]
-# Defaults: Google Chrome Beta and the cobalt icon. Safe to run again, for example to swap the icon.
+# Defaults: Google Chrome Beta and the blue icon. Safe to run again, for example to swap the icon.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
 APP="/Applications/Google Chrome Beta.app"
-ICON="$HERE/icons/chrome-beta-K1b.png"
+ICON="$HERE/icons/blue.png"
 REBUILD=0
 n=0
 for a in "$@"; do

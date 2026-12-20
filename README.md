@@ -25,10 +25,10 @@ label. The rest is for when you want an icon that is easier to tell apart.
     brew install fileicon
     ./install.sh
 
-With no arguments this puts the cobalt icon (`icons/chrome-beta-K1b.png`) on
+With no arguments this puts the blue icon (`icons/blue.png`, shown above) on
 Chrome Beta. To use another app or icon:
 
-    ./install.sh "/Applications/Google Chrome Dev.app" icons/K3.png
+    ./install.sh "/Applications/Google Chrome Dev.app" icons/indigo.png
 
 Then do the one manual step the script prints: turn on the helper app in
 System Settings > Privacy & Security > App Management, and run the
@@ -76,6 +76,8 @@ Notes:
 
 ## Icons
 
-`icons/` has eight ready-made Chrome icons on coloured tiles. Open
+`icons/` has eight ready-made Chrome icons on coloured tiles, named by
+colour: `blue.png` (the default), `deep-blue.png`, `indigo.png`,
+`pale-blue.png` and so on. Open
 `icon-options.html` to compare them in a mock Dock. How they were designed and
 how to build more is in [DESIGN-NOTES.md](DESIGN-NOTES.md).

@@ -4,19 +4,23 @@ Goal: you can tell it's Chrome at a glance, and that it isn't the default Chrome
 
 ## The icons
 
-The default is `icons/chrome-beta-K1b.png`: the full-colour Chrome logo on a
-cobalt tile (`#295edc`). The tile shape, size and edge lighting match native
-macOS icons.
+The default is `icons/blue.png`: the full-colour Chrome logo on a cobalt blue
+tile (`#295edc`). The tile shape, size and edge lighting match native macOS
+icons.
 
-| File | Tile | Contrast with Chrome's red / green |
-|---|---|---|
-| `K1.png` | cobalt `#1d4fd0` | 1.59 / 1.94 |
-| `K1a.png` | `#2356d6` | 1.45 / 1.77 |
-| `chrome-beta-K1b.png` | `#295edc` (default) | 1.31 / 1.60 |
-| `K1c.png` | `#2f66e2` | 1.19 / 1.45 |
-| `K2.png` | deep blue `#143cb4` | 2.09 / 2.55 |
-| `K3.png` | indigo `#3a32b0` | 2.3 / 2.8 |
-| `P1.png`, `P2.png` | Apple's white tile tinted pale azure or sky | 3.2 / 2.6, 2.8 / 2.3 |
+| File | Tile | Contrast with Chrome's red / green | Code |
+|---|---|---|---|
+| `blue-darkest.png` | cobalt `#1d4fd0` | 1.59 / 1.94 | K1 |
+| `blue-dark.png` | `#2356d6` | 1.45 / 1.77 | K1a |
+| `blue.png` (default) | `#295edc` | 1.31 / 1.60 | K1b |
+| `blue-light.png` | `#2f66e2` | 1.19 / 1.45 | K1c |
+| `deep-blue.png` | deep blue `#143cb4` | 2.09 / 2.55 | K2 |
+| `indigo.png` | indigo `#3a32b0` | 2.3 / 2.8 | K3 |
+| `pale-blue.png` | Apple's white tile tinted pale azure | 3.2 / 2.6 | P1 |
+| `pale-sky.png` | Apple's white tile tinted sky blue | 2.8 / 2.3 | P2 |
+
+The codes are the working names from the design rounds. They still appear in
+the screenshots below and in `icon-options.html`.
 
 The azure tile we started from (`#2f7cf6`) scored 1.09 / 1.12, where 1.0 means
 identical brightness, which is why the logo's edges vanished at Dock size.
@@ -52,9 +56,9 @@ Dock screenshots from the design rounds:
 `build_vivid.py` takes Apple's tile and edge lighting from the Claude app's
 icon, fills the tile with the given colour (or a gradient, `3d8bfd-8b5cf6`),
 and places Chrome's light-mode logo on top. Rebuilding with the committed
-inputs gives a byte-identical `chrome-beta-K1b.png`. `isicon.m` uses the
+inputs gives a byte-identical `icons/blue.png`. `isicon.m` uses the
 private IconServices framework and can also render Google's dark variant
 (appearance `1`) or Apple's tinted style (variant `2` plus a tint colour).
 
-`P1.png` and `P2.png` were made by multiplying the native white tile by a pale
+`pale-blue.png` and `pale-sky.png` were made by multiplying the native white tile by a pale
 tint, outside the logo circle.
