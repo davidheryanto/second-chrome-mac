@@ -4,7 +4,7 @@ Run a second Chrome as its own app, with its own icon in the Dock and in
 Cmd+Tab. Useful for keeping two accounts apart: work and personal, two work
 tenants, or a browser set aside for an AI agent.
 
-![Custom Chrome Beta icons in the Dock](previews/dock-cobalt-steps.png)
+<img src="previews/hero.png" width="240" alt="Chrome and Chrome Beta with a custom blue icon, side by side in the Dock">
 
 ## 1. Install a second Chrome
 
@@ -48,6 +48,9 @@ To undo:
 A custom icon on an app is lost each time the app updates, so a LaunchAgent
 puts it back. It runs when the app's `Info.plist` changes (every update), at
 login, and every 6 hours.
+
+Chrome keeps updating itself on Google's schedule as usual. The setup never
+blocks or delays an update, it only restores the icon afterwards.
 
 The agent runs a small helper app, which runs `apply.sh`. macOS only lets
 apps with the App Management permission change other apps, and going through

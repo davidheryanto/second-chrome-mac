@@ -21,7 +21,10 @@ macOS icons.
 The azure tile we started from (`#2f7cf6`) scored 1.09 / 1.12, where 1.0 means
 identical brightness, which is why the logo's edges vanished at Dock size.
 
-![Legible tiles in the Dock](previews/dock-legible-tiles.png)
+Dock screenshots from the design rounds:
+
+<img src="previews/dock-cobalt-steps.png" width="420" alt="Cobalt tile steps in the Dock">
+<img src="previews/dock-legible-tiles.png" width="420" alt="Legible tiles in the Dock">
 
 ## What we learned
 
