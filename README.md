@@ -14,6 +14,11 @@ Chrome Beta is a separate app from Chrome. It keeps its own profiles, cookies,
 logins and extensions in its own folder, and the two can run side by side.
 Open it and sign in to the account you want it to hold.
 
+You don't have to sign in to Chrome itself. On the "Sign in to Chrome" screen
+you can choose Stay Signed Out and sign in on the websites instead (Gmail,
+YouTube and so on). "Sign in with Google" on other sites works either way.
+Signing in to Chrome only adds sync of bookmarks, passwords and history.
+
 If you want a third, Chrome Dev (`google-chrome@dev`) and Chrome Canary
 (`google-chrome@canary`) work the same way.
 
@@ -30,10 +35,20 @@ Chrome Beta. To use another app or icon:
 
     ./install.sh "/Applications/Google Chrome Dev.app" icons/indigo.png
 
-Then do the one manual step the script prints: turn on the helper app in
-System Settings > Privacy & Security > App Management, and run the
-`launchctl kickstart` line. Run `killall Dock` if the Dock still shows the
-old icon.
+The first run is blocked by macOS, which shows a notification that the helper
+"was prevented from modifying apps on your Mac", and another that it can run
+in the background. Both are expected. To finish:
+
+1. Open System Settings > Privacy & Security > App Management and turn on
+   "Custom Icon for Google Chrome Beta".
+
+   <img src="previews/app-management.png" width="484" alt="App Management in System Settings, with Custom Icon for Google Chrome Beta turned on">
+
+2. Run the `launchctl kickstart` line that the script printed.
+3. Run `killall Dock` if the Dock still shows the old icon.
+
+To keep Chrome Beta in a fixed place in the Dock, right-click its icon and
+choose Options > Keep in Dock.
 
 To swap the icon later, run `./install.sh` again with the new icon. The helper
 app is kept, so the permission stays.
@@ -69,7 +84,11 @@ missing, read `log.txt` in that folder first.
 Notes:
 
 - `--rebuild-helper` rebuilds the helper app. Its signature changes, so App
-  Management must be turned on again.
+  Management must be turned on again, and the app shows its stock icon until
+  it is. Remove the old entry from the App Management list.
+- A helper built by an earlier version of this repo is listed in App
+  Management as "applet". It keeps working. Use `--rebuild-helper` to get the
+  clearer name.
 - macOS still accepts the app as signed by its maker. `codesign --strict`
   reports the custom icon as "detritus", which is expected.
 - Tested on macOS 27.3 with fileicon 0.3.5.

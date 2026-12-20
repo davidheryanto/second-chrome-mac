@@ -39,11 +39,18 @@ BUILT=0
 if [ ! -d "$HELPER" ] || [ $REBUILD = 1 ]; then
   rm -rf "$HELPER"
   esc() { printf %s "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'; }
-  osacompile -o "$HELPER" -e "do shell script quoted form of \"$(esc "$DIR/apply.sh")\""
+  out="$(osacompile -o "$HELPER" -e "do shell script quoted form of \"$(esc "$DIR/apply.sh")\"" 2>&1)" || die "Could not build the helper app: $out"
   /usr/libexec/PlistBuddy -c "Add :LSUIElement bool true" "$HELPER/Contents/Info.plist"
+  # Without a bundle identifier, and with the stock program name, System Settings lists
+  # the helper as "applet". Give it both so it shows under a name that says what it is.
+  /usr/libexec/PlistBuddy -c "Add :CFBundleIdentifier string $LABEL" "$HELPER/Contents/Info.plist"
+  mv "$HELPER/Contents/MacOS/applet" "$HELPER/Contents/MacOS/$HELPER_EXE"
+  /usr/libexec/PlistBuddy -c "Set :CFBundleExecutable $HELPER_EXE" "$HELPER/Contents/Info.plist"
   codesign --force --deep -s - "$HELPER" 2>/dev/null
   BUILT=1
 fi
+# A helper kept from an earlier install may still use the old program name.
+EXE="$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$HELPER/Contents/Info.plist")"
 
 xml() { printf %s "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
 cat >"$PLIST" <<PLIST
@@ -55,7 +62,7 @@ cat >"$PLIST" <<PLIST
 	<string>$(xml "$LABEL")</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>$(xml "$HELPER/Contents/MacOS/applet")</string>
+		<string>$(xml "$HELPER/Contents/MacOS/$EXE")</string>
 	</array>
 	<key>RunAtLoad</key>
 	<true/>
@@ -82,6 +89,7 @@ if [ $BUILT = 1 ]; then
   echo
   echo "One manual step, needed for apps in /Applications:"
   echo "  1. System Settings > Privacy & Security > App Management: turn on \"Custom Icon for $NAME\"."
+  echo "     macOS has just shown a notification that it was blocked. That is expected."
   echo "  2. Then run: launchctl kickstart -k gui/$(id -u)/$LABEL"
 fi
 echo
